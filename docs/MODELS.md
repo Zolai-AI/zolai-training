@@ -19,6 +19,7 @@
 ## Training scripts
 
 - Primary: [`scripts/training/train_kaggle_t4x2.py`](scripts/training/train_kaggle_t4x2.py) — chunked LoRA on Kaggle T4×2.
+- Canonical Kaggle notebook (0.5B T4×2): [`kaggle_notebook_upload/kaggle_notebook.ipynb`](../kaggle_notebook_upload/kaggle_notebook.ipynb) — `Qwen/Qwen2.5-0.5B-Instruct`, QLoRA 4-bit, clean v2 splits, 100k-sample resumable sessions (kernel `peterpausianlian/zolai-llm-finetuning-t4x2`). Session-1 fresh-start copy: [`kaggle_notebook_0_5b_session1_fresh.backup.ipynb`](../kaggle_notebook_upload/kaggle_notebook_0_5b_session1_fresh.backup.ipynb).
 - Legacy: [`scripts/training/legacy/train_kaggle_t4x2_qwen7b_chat.py`](scripts/training/legacy/train_kaggle_t4x2_qwen7b_chat.py) — kept for reference.
 - Stretch (Phase 6): `scripts/training/train_kaggle_t4x2_qwen1_5b.py` — Qwen2.5-1.5B QLoRA r=8.
 

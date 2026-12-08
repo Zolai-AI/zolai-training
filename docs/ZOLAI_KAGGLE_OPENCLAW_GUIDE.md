@@ -3,6 +3,13 @@
 > Complete workflow for using Kaggle to process Zolai datasets and improve OpenClaw models.
 > Created: 2026-04-04 | Server: <SERVER_IP> | Domain: peterlianpi.site
 
+> **Current Kaggle training notebook:** [`kaggle_notebook_upload/kaggle_notebook.ipynb`](../kaggle_notebook_upload/kaggle_notebook.ipynb)
+> — `peterpausianlian/zolai-llm-finetuning-t4x2` on dataset `peterpausianlian/zolai-llm-training-dataset`.
+> It fine-tunes `Qwen/Qwen2.5-0.5B-Instruct` with QLoRA 4-bit on the clean v2 splits
+> (`llm_train_clean_v2.jsonl` / `llm_val_clean_v2.jsonl`) in 100k-sample resumable sessions,
+> saving the adapter to `peterpausianlian/zolai-qwen-0.5b`. The session-1 fresh-start copy is
+> [`kaggle_notebook_upload/kaggle_notebook_0_5b_session1_fresh.backup.ipynb`](../kaggle_notebook_upload/kaggle_notebook_0_5b_session1_fresh.backup.ipynb).
+
 ---
 
 ## 1. Architecture Overview
@@ -20,12 +27,12 @@
 │  ├── Web UI                                                     │
 │  └── AI Agents (Zolai Learner, Data Pipeline, Model Training)   │
 │                                                                 │
-│  Zolai Project (/path/to/zolai/)          │
-│  ├── src/zolai/          # Python package                       │
-│  ├── notebooks/          # Kaggle notebooks                     │
-│  ├── scripts/            # Automation scripts                   │
+│  Zolai Project (zolai-training/)          │
+│  ├── kaggle_notebook_upload/  # Kaggle notebook + metadata      │
+│  ├── kaggle_dataset/          # Kaggle dataset metadata         │
+│  ├── scripts/            # Training / export scripts            │
 │  │   └── kaggle-pipeline.sh  # Main pipeline controller         │
-│  ├── data/               # Dataset storage                      │
+│  ├── data/               # Dataset storage (shared, gitignored) │
 │  └── models/             # Trained LoRA adapters                │
 └──────────────────────────┬──────────────────────────────────────┘
                            │
@@ -177,19 +184,19 @@ bash scripts/kaggle-pipeline.sh deploy
 crontab -e
 
 # Every 6 hours: collect new data
-0 */6 * * * /path/to/zolai/scripts/kaggle-pipeline.sh collect
+0 */6 * * * /path/to/zolai-training/scripts/kaggle-pipeline.sh collect
 
 # Every 12 hours: clean data
-0 */12 * * * /path/to/zolai/scripts/kaggle-pipeline.sh clean
+0 */12 * * * /path/to/zolai-training/scripts/kaggle-pipeline.sh clean
 
 # Daily at 2am: combine datasets
-0 2 * * * /path/to/zolai/scripts/kaggle-pipeline.sh combine
+0 2 * * * /path/to/zolai-training/scripts/kaggle-pipeline.sh combine
 
 # Weekly on Sunday 3am: train model
-0 3 * * 0 /path/to/zolai/scripts/kaggle-pipeline.sh train
+0 3 * * 0 /path/to/zolai-training/scripts/kaggle-pipeline.sh train
 
 # Sunday 9am: download and deploy model
-0 9 * * 0 /path/to/zolai/scripts/kaggle-pipeline.sh download && /path/to/zolai/scripts/kaggle-pipeline.sh deploy
+0 9 * * 0 /path/to/zolai-training/scripts/kaggle-pipeline.sh download && /path/to/zolai-training/scripts/kaggle-pipeline.sh deploy
 ```
 
 ---

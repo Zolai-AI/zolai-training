@@ -8,7 +8,14 @@ Fine-tuning small Zolai LLMs (0.5B–3B) via PEFT/TRL, adapter merge + GGUF expo
 
 ## What's here
 - `scripts/training/` — LoRA (FP16 r=16) / QLoRA (NF4 r=8) sessions
-- `kaggle_dataset/` — Kaggle metadata + `train_kaggle_t4x2.py` (heavy `.jsonl` mirrored, not committed)
+- `kaggle_notebook_upload/` — canonical Kaggle notebook + kernel metadata for the Qwen2.5-0.5B QLoRA T4x2 flow (`kaggle_notebook.ipynb`); the session-1 fresh-start copy is kept as `kaggle_notebook_0_5b_session1_fresh.backup.ipynb`
+- `kaggle_dataset/` — Kaggle dataset metadata, README, and `train_kaggle_t4x2.py` (heavy `.jsonl` mirrored, not committed)
+
+## Kaggle training (current)
+- Notebook: [`kaggle_notebook_upload/kaggle_notebook.ipynb`](kaggle_notebook_upload/kaggle_notebook.ipynb)
+- Kernel: `peterpausianlian/zolai-llm-finetuning-t4x2`
+- Dataset: `peterpausianlian/zolai-llm-training-dataset` — inputs `llm_train_clean_v2.jsonl` / `llm_val_clean_v2.jsonl`
+- Model: `Qwen/Qwen2.5-0.5B-Instruct`, QLoRA 4-bit, 100k-sample resumable sessions via HF adapter `peterpausianlian/zolai-qwen-0.5b`
 
 ## Hardware
 - LoRA FP16 on T4x2; QLoRA NF4 for 3B; target ~5.1M-pair dataset.
