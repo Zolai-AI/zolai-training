@@ -1,14 +1,14 @@
 {
-  "id": "zolai-llm-finetuning-t4x2",
-  "title": "Zolai LLM Fine-Tuning on T4x2",
-  "code_file": "kaggle_notebook.ipynb",
+  "id": "peterpausianlian/zolai-llm-finetuning-t4x2",
+  "title": "Zolai Qwen2.5-0.5B QLoRA Fine-Tuning (T4x2)",
+  "code_file": "train_kaggle_t4x2.py",
   "language": "python",
-  "kernel_type": "notebook",
+  "kernel_type": "script",
   "is_private": false,
   "enable_gpu": true,
   "enable_tpu": false,
   "dataset_sources": [
-    "zolai-llm-training-dataset"
+    "peterpausianlian/zolai-llm-training-dataset"
   ],
   "competition_sources": [],
   "kernel_sources": [],
